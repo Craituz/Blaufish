@@ -31,7 +31,7 @@ const speciesList: SpecieItem[] = [
     id: 'picudo',
     name: 'Picudo',
     photo: '/assets/picudo_hero.jpg?v=3',
-    grade: 'Grado Sashimi AAA Extra White',
+    grade: 'Grado Sashimi AAA',
     fatContent: 'Alto Contenido Graso (>8%)',
     description:
       'El Picudo es un pescado de carne firme, textura consistente y sabor delicado, apreciado por su versatilidad en la gastronomía. Su carne de excelente calidad lo convierte en una opción ideal para filetes, porciones y preparaciones a la parrilla, ofreciendo un producto atractivo para el mercado nacional.',
@@ -40,7 +40,7 @@ const speciesList: SpecieItem[] = [
     id: 'wahoo',
     name: 'Wahoo',
     photo: '/assets/wahoo_hero.jpg?v=3',
-    grade: 'Grado Sushi #1',
+    grade: 'Extra White',
     fatContent: 'Medio-Alto (5-8%)',
     description:
       'El Wahoo es un pescado de carne blanca, firme y jugosa, reconocido por su textura suave y sabor delicado. Es muy apreciado en la gastronomía por su versatilidad y excelente rendimiento, siendo ideal para filetes, porciones, parrilla y preparaciones de alta cocina.',
@@ -51,7 +51,7 @@ const TARGET_EMAIL = 'cristhianperez663@gmail.com';
 
 const FIELD_LIMITS = {
   name: 50,
-  contact: 20,
+  contact: 16,
   email: 40,
   description: 500,
 } as const;
@@ -99,7 +99,7 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({
       if (targetKey) {
         const found = speciesList.find(
           (s) => s.id.toLowerCase() === targetKey.toLowerCase() ||
-                 s.name.toLowerCase().includes(targetKey.toLowerCase())
+            s.name.toLowerCase().includes(targetKey.toLowerCase())
         );
         if (found) {
           setSelectedSpecies(found);
@@ -133,26 +133,31 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({
       newErrors.name = 'El nombre o empresa es obligatorio.';
     } else if (trimmedName.length < 3) {
       newErrors.name = 'Debe contener al menos 3 caracteres.';
-    } else if (data.name.length > FIELD_LIMITS.name) {
+    } else if (trimmedName.length > FIELD_LIMITS.name) {
       newErrors.name = `Máximo ${FIELD_LIMITS.name} caracteres permitidos.`;
     }
 
-    // Validación Contacto (mínimo 7 dígitos numéricos, máximo 20)
+    // Validación Contacto (10 dígitos locales o internacional con código de país)
     const trimmedContact = data.contact.trim();
-    const digitsOnly = trimmedContact.replace(/\D/g, '');
     if (!trimmedContact) {
-      newErrors.contact = 'El número de contacto o WhatsApp es obligatorio.';
-    } else if (digitsOnly.length < 7) {
-      newErrors.contact = 'Debe contener al menos 7 dígitos numéricos.';
-    } else if (data.contact.length > FIELD_LIMITS.contact) {
-      newErrors.contact = `Máximo ${FIELD_LIMITS.contact} caracteres permitidos.`;
+      newErrors.contact = 'El número de contacto es obligatorio.';
+    } else if (trimmedContact.startsWith('+')) {
+      const digits = trimmedContact.slice(1).replace(/\D/g, '');
+      if (digits.length < 10) {
+        newErrors.contact = 'Número incompleto con código de país (ej. +593991234567).';
+      }
+    } else {
+      const digitsOnly = trimmedContact.replace(/\D/g, '');
+      if (digitsOnly.length < 10) {
+        newErrors.contact = 'Debe ingresar los 10 dígitos locales (ej. 0991234567).';
+      }
     }
 
     // Validación Correo (máximo 80)
     const trimmedEmail = data.email.trim();
     if (!trimmedEmail) {
       newErrors.email = 'El correo electrónico es obligatorio.';
-    } else if (data.email.length > FIELD_LIMITS.email) {
+    } else if (trimmedEmail.length > FIELD_LIMITS.email) {
       newErrors.email = `Máximo ${FIELD_LIMITS.email} caracteres permitidos.`;
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       newErrors.email = 'Ingresa una dirección de correo válida.';
@@ -164,22 +169,113 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({
       newErrors.description = 'La descripción del requerimiento es obligatoria.';
     } else if (trimmedDesc.length < 10) {
       newErrors.description = 'Detalla tu requerimiento con al menos 10 caracteres.';
-    } else if (data.description.length > FIELD_LIMITS.description) {
+    } else if (trimmedDesc.length > FIELD_LIMITS.description) {
       newErrors.description = `Máximo ${FIELD_LIMITS.description} caracteres permitidos.`;
     }
 
     return newErrors;
   };
 
-  const handleChange = (field: keyof typeof formData, value: string) => {
-    // Si es contacto, permitir únicamente caracteres válidos para números telefónicos (+, dígitos, espacios, -, (, ))
-    if (field === 'contact') {
-      const filtered = value.replace(/[^\d\s+\-()]/g, '');
-      if (filtered.length > FIELD_LIMITS.contact) return;
-      value = filtered;
+  const handleKeyDown = (
+    e: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>,
+    field: keyof typeof formData
+  ) => {
+    // 1. En correo, bloquear la barra espaciadora totalmente
+    if (e.key === ' ' && field === 'email') {
+      e.preventDefault();
+      return;
     }
 
-    // Limitar longitud máxima por apartado
+    // 2. En contacto: bloquear espacios, letras y no permitir dígitos extra más allá del límite
+    if (field === 'contact') {
+      if (
+        e.key === 'Backspace' ||
+        e.key === 'Delete' ||
+        e.key === 'ArrowLeft' ||
+        e.key === 'ArrowRight' ||
+        e.key === 'Tab' ||
+        e.key === 'Enter' ||
+        e.ctrlKey ||
+        e.metaKey
+      ) {
+        return;
+      }
+
+      // Permitir '+' solo en la primera posición si no existe ya
+      if (e.key === '+') {
+        const target = e.currentTarget;
+        if (target.selectionStart === 0 && !target.value.includes('+')) {
+          return;
+        }
+        e.preventDefault();
+        return;
+      }
+
+      // Si no es un dígito del 0 al 9, bloquearlo (no espacios, no letras ni símbolos)
+      if (!/^\d$/.test(e.key)) {
+        e.preventDefault();
+        return;
+      }
+
+      // Verificar que no se exceda el límite máximo (10 para local, 13/14 para internacional con +)
+      const target = e.currentTarget;
+      const currentVal = target.value;
+      const maxLen = currentVal.startsWith('+') ? (currentVal.startsWith('+5930') ? 14 : 13) : 10;
+      const hasSelection =
+        target.selectionStart !== null &&
+        target.selectionEnd !== null &&
+        target.selectionEnd > target.selectionStart;
+
+      if (currentVal.length >= maxLen && !hasSelection) {
+        e.preventDefault();
+        return;
+      }
+    }
+
+    // 3. En nombre o descripción, impedir que el primer carácter sea un espacio
+    if (e.key === ' ' && (field === 'name' || field === 'description')) {
+      const target = e.currentTarget;
+      if (target.value.trim().length === 0 || (target.selectionStart !== null && target.selectionStart === 0)) {
+        e.preventDefault();
+        return;
+      }
+    }
+  };
+
+  const handleChange = (field: keyof typeof formData, value: string) => {
+    // 1. Evitar espacios en blanco al inicio en cualquier campo (ej. al pegar texto)
+    value = value.replace(/^\s+/, '');
+
+    // 2. Si es contacto: permitir '+' al inicio o dígitos; auto-formatear y cortar estrictamente al límite
+    if (field === 'contact') {
+      let clean = '';
+      if (value.startsWith('+')) {
+        clean = '+' + value.slice(1).replace(/\D/g, '');
+      } else {
+        clean = value.replace(/\D/g, '');
+        // Si el usuario escribe o pega directamente 593..., anteponer el '+'
+        if (clean.startsWith('593')) {
+          clean = '+' + clean;
+        }
+      }
+
+      // Limitar estrictamente para no permitir dígitos extra
+      const maxLen = clean.startsWith('+') ? (clean.startsWith('+5930') ? 14 : 13) : 10;
+      clean = clean.slice(0, maxLen);
+      value = clean;
+    }
+
+    // 3. Si es correo, no permitir ningún tipo de espacio
+    if (field === 'email') {
+      value = value.replace(/\s/g, '');
+    }
+
+    // 4. Si es nombre, no permitir espacios múltiples seguidos
+    if (field === 'name') {
+      value = value.replace(/\s{2,}/g, ' ');
+    }
+
+    // 5. Limitar longitud máxima por apartado
     if (value.length > FIELD_LIMITS[field]) {
       value = value.slice(0, FIELD_LIMITS[field]);
     }
@@ -194,16 +290,29 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({
   };
 
   const handleBlur = (field: keyof typeof formData) => {
+    // Al terminar de rellenar una sección, limpiar cualquier espacio sobrante al final y al inicio
+    const trimmedVal = formData[field].trim();
+    const updated = { ...formData, [field]: trimmedVal };
+    setFormData(updated);
     setTouched((prev) => ({ ...prev, [field]: true }));
-    const validationErrors = validate(formData);
+    const validationErrors = validate(updated);
     setErrors((prev) => ({ ...prev, [field]: validationErrors[field] }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    // Limpieza de espacios en todos los campos antes de validar y enviar
+    const cleanData = {
+      name: formData.name.trim(),
+      contact: formData.contact.trim(),
+      email: formData.email.trim(),
+      description: formData.description.trim(),
+    };
+    setFormData(cleanData);
     setTouched({ name: true, contact: true, email: true, description: true });
-    const validationErrors = validate(formData);
+
+    const validationErrors = validate(cleanData);
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) {
@@ -221,22 +330,22 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          _subject: `Nueva Solicitud Blaufish: ${formData.name} - ${selectedSpecies.name}`,
+          _subject: `Nueva Solicitud Blaufish: ${cleanData.name} - ${selectedSpecies.name}`,
           _template: 'table',
           _captcha: 'false',
-          'Nombre / Empresa': formData.name,
-          'Teléfono / Contacto': formData.contact,
-          'Correo Electrónico': formData.email,
+          'Nombre / Empresa': cleanData.name,
+          'Teléfono / Contacto': cleanData.contact,
+          'Correo Electrónico': cleanData.email,
           'Especie Seleccionada': `${selectedSpecies.name} (${selectedSpecies.grade})`,
           'Modalidad Sugerida': initialMode || 'Consulta Estándar',
-          'Descripción del Requerimiento': formData.description,
+          'Descripción del Requerimiento': cleanData.description,
         }),
       });
 
       setSubmitted(true);
     } catch (error) {
       console.warn('Error al conectar con el servicio de correo:', error);
-      // Marcamos igualmente como submitted para permitir apertura directa por mailto
+      // Marcamos igualmente como submitted para confirmación
       setSubmitted(true);
     } finally {
       setIsSubmitting(false);
@@ -327,24 +436,13 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <div className="flex items-center justify-center">
                 <button
                   onClick={handleResetAndClose}
                   className="w-full sm:w-auto bg-[#142344] text-white px-8 py-3 rounded-full text-sm font-medium hover:bg-[#1d3260] transition-colors cursor-pointer shadow-md"
                 >
                   Cerrar Portal
                 </button>
-                <a
-                  href={`mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(
-                    `Solicitud Blaufish: ${formData.name} - ${selectedSpecies.name}`
-                  )}&body=${encodeURIComponent(
-                    `Nombre / Empresa: ${formData.name}\nContacto: ${formData.contact}\nCorreo: ${formData.email}\nEspecie: ${selectedSpecies.name}\n\nDescripción:\n${formData.description}`
-                  )}`}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-black/80 border border-black/10 px-6 py-3 rounded-full text-sm font-medium hover:bg-neutral-50 transition-colors cursor-pointer"
-                >
-                  <Mail className="w-4 h-4 text-[#142344]" />
-                  <span>Abrir en app de correo</span>
-                </a>
               </div>
             </div>
           ) : (
@@ -409,6 +507,7 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({
                         maxLength={FIELD_LIMITS.name}
                         placeholder="Ej. Juan Pérez o Inversiones del Pacífico"
                         value={formData.name}
+                        onKeyDown={(e) => handleKeyDown(e, 'name')}
                         onChange={(e) => handleChange('name', e.target.value)}
                         onBlur={() => handleBlur('name')}
                         className={`w-full bg-white border rounded-xl pl-10 pr-3.5 py-2.5 text-sm outline-none transition-all ${touched.name && errors.name
@@ -430,7 +529,7 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({
                     {/* Contacto */}
                     <div>
                       <label className="block text-xs font-semibold text-black/70 mb-1">
-                        Contacto (Tel / WhatsApp) <span className="text-rose-500">*</span>
+                        Numero de Contacto <span className="text-rose-500">*</span>
                       </label>
                       <div className="relative">
                         <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-black/40">
@@ -438,9 +537,11 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({
                         </div>
                         <input
                           type="tel"
-                          maxLength={FIELD_LIMITS.contact}
-                          placeholder="Ej. +593 99 123 4567"
+                          inputMode="tel"
+                          maxLength={formData.contact.startsWith('+') ? (formData.contact.startsWith('+5930') ? 14 : 13) : 10}
+                          placeholder="0991234567"
                           value={formData.contact}
+                          onKeyDown={(e) => handleKeyDown(e, 'contact')}
                           onChange={(e) => handleChange('contact', e.target.value)}
                           onBlur={() => handleBlur('contact')}
                           className={`w-full bg-white border rounded-xl pl-10 pr-3.5 py-2.5 text-sm outline-none transition-all ${touched.contact && errors.contact
@@ -471,6 +572,7 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({
                           maxLength={FIELD_LIMITS.email}
                           placeholder="contacto@empresa.com"
                           value={formData.email}
+                          onKeyDown={(e) => handleKeyDown(e, 'email')}
                           onChange={(e) => handleChange('email', e.target.value)}
                           onBlur={() => handleBlur('email')}
                           className={`w-full bg-white border rounded-xl pl-10 pr-3.5 py-2.5 text-sm outline-none transition-all ${touched.email && errors.email
@@ -501,6 +603,7 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({
                       maxLength={FIELD_LIMITS.description}
                       placeholder="Detalla tu pedido: tipo de cortes deseados, presentación, fechas tentativas o cualquier duda para cotización..."
                       value={formData.description}
+                      onKeyDown={(e) => handleKeyDown(e, 'description')}
                       onChange={(e) => handleChange('description', e.target.value)}
                       onBlur={() => handleBlur('description')}
                       className={`w-full bg-white border rounded-xl p-3 text-sm outline-none transition-all resize-none ${touched.description && errors.description

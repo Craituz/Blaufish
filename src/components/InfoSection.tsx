@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Award, Truck, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Award } from 'lucide-react';
 import { NavView } from '../types/navigation';
 import { ScrollReveal } from './ScrollReveal';
 
@@ -43,10 +43,10 @@ export const InfoSection: React.FC<InfoSectionProps> = ({ onDiscover, onNavigate
           </ScrollReveal>
         </div>
 
-        {/* Row 2: 4-column card grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {/* Card 1: Spans 2 cols on lg, with high-res authentic harvest imagery */}
-          <ScrollReveal className="lg:col-span-2 h-full" delay={0}>
+        {/* Row 2: 2-card grid (2/3 + 1/3) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {/* Card 1: Pureza de la Corriente de Humboldt (Spans 2 cols on md+) */}
+          <ScrollReveal className="md:col-span-2 h-full" delay={0}>
             <div
               onClick={() => onNavigate('productos')}
               className="w-full h-full rounded-2xl relative overflow-hidden group p-7 min-h-80 flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer"
@@ -82,7 +82,7 @@ export const InfoSection: React.FC<InfoSectionProps> = ({ onDiscover, onNavigate
           </ScrollReveal>
 
           {/* Card 2: Calidad de Producto */}
-          <ScrollReveal className="h-full" delay={150}>
+          <ScrollReveal className="md:col-span-1 h-full" delay={150}>
             <div
               onClick={() => onNavigate('calidad-producto')}
               className="w-full h-full rounded-2xl p-7 min-h-80 flex flex-col justify-between shadow-sm transition-transform duration-300 hover:-translate-y-0.5 cursor-pointer"
@@ -98,27 +98,6 @@ export const InfoSection: React.FC<InfoSectionProps> = ({ onDiscover, onNavigate
               </div>
               <p className="text-white/60 text-base leading-relaxed">
                 Selección rigurosa de piezas de primera categoría con textura firme, frescura intacta y óptimo rendimiento culinario.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          {/* Card 3: Distribución Local y Nacional */}
-          <ScrollReveal className="h-full" delay={300}>
-            <div
-              onClick={() => onNavigate('distribucion')}
-              className="w-full h-full rounded-2xl p-7 min-h-80 flex flex-col justify-between shadow-sm transition-transform duration-300 hover:-translate-y-0.5 cursor-pointer"
-              style={{ backgroundColor: '#2B2644' }}
-            >
-              <div>
-                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white/80 mb-6">
-                  <Truck className="w-5 h-5" />
-                </div>
-                <h3 className="text-white text-2xl font-medium leading-snug whitespace-pre-line mb-3">
-                  {'Distribución Local\ny Nacional.'}
-                </h3>
-              </div>
-              <p className="text-white/60 text-base leading-relaxed">
-                Desde el Pacífico hasta su negocio: exigimos altos estándares a nuestros proveedores y distribuimos el producto nacionalizado directamente a su establecimiento.
               </p>
             </div>
           </ScrollReveal>

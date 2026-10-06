@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ChevronDown, Menu, X, Anchor, Sparkles, HeartHandshake, Fish, Snowflake, ShieldCheck, PhoneCall, Award, Truck } from 'lucide-react';
+import { ChevronDown, Menu, X, Anchor, Sparkles, HeartHandshake, Fish, Snowflake, ShieldCheck, PhoneCall, Award } from 'lucide-react';
 import { NavView } from '../types/navigation';
 
 interface NavbarProps {
@@ -68,12 +68,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
       icon: Award,
     },
     {
-      id: 'distribucion' as NavView,
-      title: 'Distribución Local y Nacional',
-      desc: 'Desde el Pacífico hasta su negocio con logística ágil y cadena de custodia.',
-      icon: Truck,
-    },
-    {
       id: 'certificaciones' as NavView,
       title: 'Certificaciones y Calidad',
       desc: 'Acreditaciones sanitarias oficiales y cumplimiento normativo estricto.',
@@ -82,7 +76,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
   ];
 
   const isNosotrosActive = ['quienes-somos', 'responsabilidad-social'].includes(currentView);
-  const isInfoActive = ['productos', 'calidad-producto', 'distribucion', 'cadena-frio', 'trazabilidad', 'certificaciones'].includes(currentView);
+  const isInfoActive = ['productos', 'calidad-producto', 'cadena-frio', 'certificaciones'].includes(currentView);
 
   return (
     <nav

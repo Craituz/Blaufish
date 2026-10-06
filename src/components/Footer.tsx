@@ -25,6 +25,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenPortal }) => {
               <Anchor className="w-3.5 h-3.5 shrink-0 text-[#142344]" />
               <span>Despacho Portuario Manta</span>
             </div>
+            <a href="tel:+593986781318" className="flex items-center gap-2 hover:text-black transition-colors">
+              <Phone className="w-3.5 h-3.5 shrink-0 text-[#142344]" />
+              <span>+593 98-678-1318</span>
+            </a>
+            <a href="mailto:blaufishec@gmail.com" className="flex items-center gap-2 hover:text-black transition-colors">
+              <Mail className="w-3.5 h-3.5 shrink-0 text-[#142344]" />
+              <span>blaufishec@gmail.com</span>
+            </a>
           </div>
           <div className="pt-6 border-t border-black/10 text-xs text-black/50 leading-relaxed">
             © {new Date().getFullYear()} Blaufish Cía. Ltda. Todos los derechos reservados. Comercio Pesquero Ecuador.
@@ -102,9 +110,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenPortal }) => {
                       <span>blaufishec@gmail.com</span>
                     </a>
                   </li>
-                  <li className="inline-flex items-center gap-2 text-black/50">
-                    <Phone className="w-3.5 h-3.5 text-[#142344] shrink-0" />
-                    <span>Por confirmar</span>
+                  <li>
+                    <a
+                      href="tel:+593986781318"
+                      className="inline-flex items-center gap-2 hover:text-black transition-colors"
+                      title="Llamar o contactar a Blaufish"
+                    >
+                      <Phone className="w-3.5 h-3.5 text-[#142344] shrink-0" />
+                      <span>+593 98-678-1318</span>
+                    </a>
                   </li>
                 </ul>
               </div>
@@ -138,14 +152,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenPortal }) => {
                     className="hover:text-black transition-colors text-left cursor-pointer"
                   >
                     Calidad de Producto
-                  </button>
-                </li>
-                <li>
-                  <button
-                    onClick={() => onNavigate('distribucion')}
-                    className="hover:text-black transition-colors text-left cursor-pointer"
-                  >
-                    Distribución Local & Nacional
                   </button>
                 </li>
                 <li>
@@ -211,13 +217,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenPortal }) => {
                 className="hover:text-black transition-colors cursor-pointer"
               >
                 Calidad de Producto
-              </button>
-              <span className="w-1 h-1 rounded-full bg-black/25 shrink-0" aria-hidden="true" />
-              <button
-                onClick={() => onNavigate('distribucion')}
-                className="hover:text-black transition-colors cursor-pointer"
-              >
-                Distribución Local & Nacional
               </button>
             </div>
           </div>

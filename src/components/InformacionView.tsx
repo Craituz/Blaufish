@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowLeft, Fish, Award, Truck, ShieldCheck, CheckCircle2, ArrowRight, Download, MapPin, Store, Sparkles, Check } from 'lucide-react';
+import { ArrowLeft, Fish, Award, ShieldCheck, CheckCircle2, ArrowRight, Download, Sparkles, Check } from 'lucide-react';
 import { NavView } from '../types/navigation';
 import { ScrollReveal } from './ScrollReveal';
 
@@ -27,9 +27,9 @@ interface ProductItem {
 const productsData: ProductItem[] = [
   {
     id: 'picudo',
-    name: 'Picudo del Pacífico',
+    name: 'Picudo',
     photo: '/assets/picudo_hero.jpg?v=3',
-    grade: 'Grado Sashimi AAA',
+    grade: 'Marlin Azul y Marlin Negro',
     lipid: '8% - 12%',
     texture: 'Firme, carnosa, sabor dulce',
     temp: 'Ultracongelación a Bordo',
@@ -90,8 +90,8 @@ export const InformacionView: React.FC<InformacionViewProps> = ({
   }, [initialSpeciesId, speciesTrigger]);
 
   // Determine active tab
-  const activeTab = ['productos', 'calidad-producto', 'distribucion', 'cadena-frio', 'trazabilidad', 'certificaciones'].includes(currentSubView)
-    ? (currentSubView === 'cadena-frio' ? 'calidad-producto' : currentSubView === 'trazabilidad' ? 'distribucion' : currentSubView)
+  const activeTab = ['productos', 'calidad-producto', 'cadena-frio', 'certificaciones'].includes(currentSubView)
+    ? (currentSubView === 'cadena-frio' ? 'calidad-producto' : currentSubView)
     : 'productos';
 
   return (
@@ -123,13 +123,6 @@ export const InformacionView: React.FC<InformacionViewProps> = ({
                   }`}
               >
                 Calidad de Producto
-              </button>
-              <button
-                onClick={() => onNavigate('distribucion')}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${activeTab === 'distribucion' ? 'bg-[#142344] text-white shadow-sm' : 'text-black/60 hover:text-black'
-                  }`}
-              >
-                Distribución Local & Nacional
               </button>
               <button
                 onClick={() => onNavigate('certificaciones')}
@@ -277,13 +270,13 @@ export const InformacionView: React.FC<InformacionViewProps> = ({
                     <CheckCircle2 className="w-5 h-5" />
                   </div>
                   <div className="text-xs uppercase font-bold tracking-wider text-white/50 mb-1">
-                    Selección Cuidadosa
+                    Enfoque en Calidad
                   </div>
                   <h3 className="text-2xl font-medium mb-3">
-                    Elegido Pieza por Pieza
+                    Calidad desde el Origen
                   </h3>
                   <p className="text-white/75 text-sm leading-relaxed mb-4">
-                    Revisamos cada pescado de manera individual. Escogemos solo ejemplares con ojos brillantes, piel limpia y carne firme, asegurando que recibas siempre un producto fresco y en su punto.
+                    Seleccionamos productos de alto estándar, cuidando cada etapa para conservar sus características naturales hasta su destino.
                   </p>
                 </div>
                 <div className="text-xs text-white/60 border-t border-white/10 pt-4 flex items-center gap-2">
@@ -343,143 +336,7 @@ export const InformacionView: React.FC<InformacionViewProps> = ({
       )}
 
       {/* ========================================================================= */}
-      {/* 3. DISTRIBUCIÓN LOCAL & NACIONAL TAB                                      */}
-      {/* ========================================================================= */}
-      {activeTab === 'distribucion' && (
-        <section className="animate-in fade-in duration-300">
-          <ScrollReveal className="max-w-3xl mb-12" delay={0}>
-            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-black/50 mb-2">
-              <Truck className="w-3.5 h-3.5" />
-              <span>Cadena de Suministro Integral</span>
-            </div>
-            <h1
-              className="text-3xl md:text-5xl font-medium tracking-tight text-black mb-3"
-              style={{ letterSpacing: '-0.03em' }}
-            >
-              Distribución Local & Nacional
-            </h1>
-            <p className="text-black/70 text-base md:text-lg leading-relaxed font-light">
-              Nuestra distribución inicia desde el noreste del Pacífico hasta el este del Pacífico. Junto con nuestros proveedores siempre exigimos los mejores productos con los más altos estándares de calidad y procesos; una vez nacionalizado el producto, lo distribuimos a nivel nacional directamente hasta su negocio.
-            </p>
-          </ScrollReveal>
-
-          {/* 4 Process Step Cards */}
-          <ScrollReveal delay={100} className="mb-12">
-            <div className="bg-white rounded-3xl p-8 md:p-10 border border-black/5 shadow-sm">
-              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-8 pb-6 border-b border-black/5">
-                <div>
-                  <div className="text-xs uppercase tracking-widest font-bold text-black/40 mb-1">Ruta Operativa & Abastecimiento</div>
-                  <h3 className="text-2xl font-medium text-black">De la Cuenca del Pacífico a su Establecimiento</h3>
-                </div>
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#142344]/5 text-[#142344] text-xs font-semibold">
-                  <MapPin className="w-4 h-4 text-[#142344]" />
-                  <span>Cobertura Nacional en Ecuador</span>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {/* Step 1 */}
-                <div className="p-6 rounded-2xl bg-[#F5F5F5] border border-black/5 flex flex-col justify-between">
-                  <div>
-                    <div className="text-xs font-mono font-bold text-[#142344] bg-[#142344]/10 w-fit px-2.5 py-1 rounded-full mb-3">
-                      ETAPA 01
-                    </div>
-                    <div className="text-lg font-semibold text-black mb-2">Noreste a Este del Pacífico</div>
-                    <p className="text-xs text-black/65 leading-relaxed">
-                      Nuestra red logística inicia en las principales zonas de captura del Pacífico, seleccionando lotes estratégicos junto a flotas de pesca de primer nivel.
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-black/5 text-[11px] font-medium text-black/50">
-                    Origen oceánico certificado
-                  </div>
-                </div>
-
-                {/* Step 2 */}
-                <div className="p-6 rounded-2xl bg-[#F5F5F5] border border-black/5 flex flex-col justify-between">
-                  <div>
-                    <div className="text-xs font-mono font-bold text-[#142344] bg-[#142344]/10 w-fit px-2.5 py-1 rounded-full mb-3">
-                      ETAPA 02
-                    </div>
-                    <div className="text-lg font-semibold text-black mb-2">Exigencia & Altos Estándares</div>
-                    <p className="text-xs text-black/65 leading-relaxed">
-                      Junto con nuestros proveedores, exigimos estrictos procesos de selección, correcta manipulación e inocuidad con estándares mundiales de calidad.
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-black/5 text-[11px] font-medium text-black/50">
-                    Control de calidad riguroso
-                  </div>
-                </div>
-
-                {/* Step 3 */}
-                <div className="p-6 rounded-2xl bg-[#F5F5F5] border border-black/5 flex flex-col justify-between">
-                  <div>
-                    <div className="text-xs font-mono font-bold text-[#142344] bg-[#142344]/10 w-fit px-2.5 py-1 rounded-full mb-3">
-                      ETAPA 03
-                    </div>
-                    <div className="text-lg font-semibold text-black mb-2">Nacionalización Ágil</div>
-                    <p className="text-xs text-black/65 leading-relaxed">
-                      Gestión aduanera y sanitaria completa en puerto ecuatoriano, garantizando una cadena de custodia legal, transparente y con trazabilidad documental.
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-black/5 text-[11px] font-medium text-black/50">
-                    Trámites y permisos oficiales
-                  </div>
-                </div>
-
-                {/* Step 4 */}
-                <div className="p-6 rounded-2xl bg-[#142344] text-white border border-[#142344] flex flex-col justify-between shadow-md">
-                  <div>
-                    <div className="text-xs font-mono font-bold text-white bg-white/20 w-fit px-2.5 py-1 rounded-full mb-3">
-                      ETAPA 04
-                    </div>
-                    <div className="text-lg font-semibold text-white mb-2">Entrega a su Negocio</div>
-                    <p className="text-xs text-white/75 leading-relaxed">
-                      Una vez nacionalizado, distribuimos el producto a nivel nacional directamente a su restaurante, distribuidora o local comercial con puntualidad garantizada.
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-white/15 text-[11px] font-medium text-white/70">
-                    Entrega segura en su puerta
-                  </div>
-                </div>
-              </div>
-            </div>
-          </ScrollReveal>
-
-          {/* Delivery Call to Action Box */}
-          <ScrollReveal delay={150}>
-            <div
-              className="p-8 md:p-12 rounded-3xl text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl"
-              style={{ backgroundColor: '#2B2644' }}
-            >
-              <div>
-                <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-white/60 mb-2">
-                  <Store className="w-4 h-4" />
-                  <span>Abastecimiento para Negocios & Restaurantes</span>
-                </div>
-                <h3 className="text-2xl md:text-3xl font-medium mb-3">
-                  ¿Deseas abastecer tu negocio con pesca blanca de primera?
-                </h3>
-                <p className="text-white/75 text-sm md:text-base max-w-2xl leading-relaxed font-light">
-                  Coordinamos pedidos programados o recurrentes con despacho directo a tu establecimiento en cualquier provincia del país, asegurando producto fresco, seguro y de alta rotación.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => onOpenPortal()}
-                className="group inline-flex items-center gap-3 bg-white text-[#142344] text-sm md:text-base font-medium pl-6 pr-2 py-2.5 rounded-full hover:bg-white/95 transition-all cursor-pointer shadow-md hover:shadow-lg shrink-0 w-full sm:w-auto justify-center"
-              >
-                <span>Solicitar Distribución a Mi Negocio</span>
-                <div className="bg-[#142344] rounded-full p-2 group-hover:scale-105 transition-transform">
-                  <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-0.5 transition-transform" />
-                </div>
-              </button>
-            </div>
-          </ScrollReveal>
-        </section>
-      )}
-
-      {/* ========================================================================= */}
-      {/* 4. CERTIFICACIONES TAB                                                    */}
+      {/* 3. CERTIFICACIONES TAB                                                    */}
       {/* ========================================================================= */}
       {activeTab === 'certificaciones' && (
         <section className="animate-in fade-in duration-300">

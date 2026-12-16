@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      # node_modules del repo es de Windows; se borra para instalar la de Linux
+      - run: rm -rf node_modules dist
       - run: npm install
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3

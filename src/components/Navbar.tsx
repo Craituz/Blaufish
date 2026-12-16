@@ -93,7 +93,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
           aria-label="Ir a Inicio - Blaufish"
         >
           <img
-            src="/assets/logo.png"
+            src="assets/logo.png"
             alt="Blaufish"
             className="h-[56px] md:h-[70px] w-auto object-contain transition-transform duration-200 group-hover:scale-105"
           />

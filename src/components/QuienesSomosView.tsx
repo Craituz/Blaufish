@@ -97,7 +97,7 @@ export const QuienesSomosView: React.FC<QuienesSomosViewProps> = ({
             <ScrollReveal className="lg:col-span-5 relative" delay={150}>
               <div className="rounded-3xl overflow-hidden shadow-2xl bg-neutral-900 border border-black/10 aspect-[4/5] relative">
                 <img
-                  src="/assets/master_inspector.jpg?v=5"
+                  src="assets/master_inspector.jpg?v=5"
                   alt="Maestro Inspector de Calidad Blaufish"
                   className="w-full h-full object-cover"
                 />

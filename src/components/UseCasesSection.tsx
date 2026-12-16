@@ -33,7 +33,7 @@ const pillars: PillarItem[] = [
       'Fundada en Manta —puerto pesquero insignia del Pacífico ecuatoriano—, Blaufish Cía. Ltda. es una empresa familiar y comercializadora líder con más de 15 años de experiencia, con estrechos lazos comerciales internacionales.',
     icon: Anchor,
     buttonLabel: 'Conocer Quiénes Somos',
-    bgImage: '/assets/master_inspector.jpg?v=5',
+    bgImage: 'assets/master_inspector.jpg?v=5',
   },
   {
     id: 'productos',
@@ -46,7 +46,7 @@ const pillars: PillarItem[] = [
       'Pescados de carne firme, textura consistente y sabor delicado. Seleccionados con ultracongelación a bordo para mantener intacta su estructura celular y frescura óptima.',
     icon: Fish,
     buttonLabel: 'Ver Catálogo y Fichas Técnicas',
-    bgImage: '/assets/picudo_hero.jpg?v=3',
+    bgImage: 'assets/picudo_hero.jpg?v=3',
   },
   {
     id: 'responsabilidad-social',
@@ -59,7 +59,7 @@ const pillars: PillarItem[] = [
       'Operaciones estandarizadas bajo las normas y políticas de cada empresa. Aplicamos métodos de correctas prácticas de captura y preservación estricta de la cadena de frío.',
     icon: HeartHandshake,
     buttonLabel: 'Explorar Responsabilidad Social',
-    bgImage: '/assets/korea_logistics.jpg?v=3',
+    bgImage: 'assets/korea_logistics.jpg?v=3',
   },
 ];
 

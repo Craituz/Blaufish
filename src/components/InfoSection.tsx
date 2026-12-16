@@ -51,7 +51,7 @@ export const InfoSection: React.FC<InfoSectionProps> = ({ onDiscover, onNavigate
               onClick={() => onNavigate('productos')}
               className="w-full h-full rounded-2xl relative overflow-hidden group p-7 min-h-80 flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer"
               style={{
-                backgroundImage: 'url(/assets/picudo_hero.jpg?v=3)',
+                backgroundImage: 'url(assets/picudo_hero.jpg?v=3)',
                 backgroundSize: 'cover',
                 backgroundPosition: 'center 35%',
               }}

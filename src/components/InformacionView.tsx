@@ -28,7 +28,7 @@ const productsData: ProductItem[] = [
   {
     id: 'picudo',
     name: 'Picudo',
-    photo: '/assets/picudo_hero.jpg?v=3',
+    photo: 'assets/picudo_hero.jpg?v=3',
     grade: 'Marlin Azul y Marlin Negro',
     lipid: '8% - 12%',
     texture: 'Firme, carnosa, sabor dulce',
@@ -39,7 +39,7 @@ const productsData: ProductItem[] = [
   {
     id: 'wahoo',
     name: 'Wahoo',
-    photo: '/assets/wahoo_hero.jpg?v=3',
+    photo: 'assets/wahoo_hero.jpg?v=3',
     grade: 'Extra White',
     lipid: '5% - 8%',
     texture: 'Fibra fina, extremadamente blanca y limpia',

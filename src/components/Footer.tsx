@@ -49,7 +49,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenPortal }) => {
                 className="flex items-center mb-4 text-left cursor-pointer group"
               >
                 <img
-                  src="/assets/logo.png"
+                  src="assets/logo.png"
                   alt="Blaufish"
                   className="h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
                 />

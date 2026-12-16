@@ -47,7 +47,7 @@ const speciesList: SpecieItem[] = [
   },
 ];
 
-const TARGET_EMAIL = 'cristhianperez663@gmail.com';
+const TARGET_EMAIL = 'craituz.cz@gmail.com';
 
 const FIELD_LIMITS = {
   name: 50,
